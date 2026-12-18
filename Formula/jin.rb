@@ -1,17 +1,18 @@
 class Jin < Formula
   desc "Passive OSINT and recon CLI toolkit (server info, port scan, tech-stack fingerprinting)"
   homepage "https://github.com/sapiuwu/jin"
-  url "https://github.com/sapiuwu/jin/archive/refs/tags/v2.3.0.tar.gz"
-  sha256 "08451369e6049c1a8a4af00bf01bc5610c3e301d3a3c30bee2df22d1ab91a465"
+  url "https://github.com/sapiuwu/jin/archive/refs/tags/v2.8.0.tar.gz"
+  sha256 "48e0226d6cf20bb8658bca231bf607b74c38b705c8a7bfbf2a4e5899c2caddcb"
   license "Apache-2.0"
 
   depends_on "go" => :build
 
   def install
-    system "go", "build", *std_go_args, "./cmd/"
+    ldflags = "-X github.com/aliftech/jin/internal/version.Version=#{version}"
+    system "go", "build", *std_go_args(ldflags: ldflags), "./cmd/"
   end
 
   test do
-    assert_match "v2.3.0", shell_output("#{bin}/jin --help")
+    assert_match "v#{version}", shell_output("#{bin}/jin --help")
   end
 end
